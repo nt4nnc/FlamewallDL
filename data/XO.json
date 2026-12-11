@@ -1,0 +1,25 @@
+{
+    "id": 212,
+    "name": "XO",
+    "author": "Play",
+    "creators": [],
+    "verifier": "eduFlameWall",
+    "verification": "https://youtu.be/olSNJeWQbcc?is=vQZ2zXyzQJcm6ch6",
+    "percentToQualify": 100,
+    "password": "Free To Copy",
+    "records": [
+        {
+            "user": "Zack",
+            "link": "https://youtu.be/AJjXE0w8Kwo",
+            "percent": 100,
+            "hz": 360
+        },
+        {
+         "user": "Play",
+            "link": "https://youtu.be/HXhkVOhZfuM?si=oERaAEIq7pVZvD66",
+            "percent": 100,
+            "hz": 60
+        }
+        
+    ]
+}

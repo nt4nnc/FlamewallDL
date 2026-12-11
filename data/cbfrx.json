@@ -1,0 +1,18 @@
+{
+    "id": 420,
+    "name": "CBF Revenge X",
+    "author": "eduFlameWall",
+    "creators": [],
+    "verifier": "eduFlameWall",
+    "verification": "https://youtu.be/z7YOOPxU98g?si=d413MX1FcIt_urhT",
+    "percentToQualify": 100,
+    "password": "Free To Copy",
+    "records": [
+        {
+            "user": "Zack",
+            "link": "https://youtu.be/udlJKSFY26M",
+            "percent": 100,
+            "hz": 360
+        }
+    ]
+}

@@ -1,0 +1,20 @@
+
+{
+    "id": 743,
+    "name": "Tamingation",
+    "author": "False",
+    "creators": [],
+    "verifier": "EduFlamewall",
+    "verification": "https://youtu.be/P1ChTLvn78Q?si=LTYFICp8C8WCMYLM",
+    "percentToQualify": "100",
+    "password": "Free to copy",
+    "records": [
+        {
+            "user": "Zack",
+            "link": "https://youtu.be/5wfhQKjI6ro",
+            "percent": 100,
+            "hz": 360
+        }
+        
+    ]
+}

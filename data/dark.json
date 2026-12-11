@@ -1,0 +1,25 @@
+{
+    "id": 611,
+    "name": "The Dark Journey",
+    "author": "eduFlameWall",
+    "creators": [],
+    "verifier": "eduFlameWall",
+    "verification": "https://youtu.be/mwQg-OAo124?si=A5LgYWSISXe4-Lli",
+    "percentToQualify": 100,
+    "password": "Free To Copy",
+    "records": [
+        {
+            "user": "AndrewNT",
+            "link": "https://youtu.be/Y95_5NUj2SU",
+            "percent": 100,
+            "hz": 120
+        },
+        {
+            
+            "user": "CBF",
+            "link": "https://youtu.be/9lTsdXsAyno",
+            "percent": 100,
+            "hz": 360
+        }
+    ]
+}
