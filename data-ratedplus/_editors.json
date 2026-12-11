@@ -1,0 +1,32 @@
+[
+    {
+        "role": "owner",
+        "name": "Flamewall",
+        "link": ""
+    },
+    {
+        "role": "admin",
+        "name": "CBF",
+        "link": ""
+    },
+    {
+        "role": "admin",
+        "name": "EduFlamewall",
+        "link": ""
+    },
+    {
+        "role": "trial",
+        "name": "andrewNt",
+        "link": ""
+    },
+    {
+        "role": "reviewer",
+        "name": "play",
+        "link": ""
+    },
+    {
+        "role": "reviewer",
+        "name": "DamicDavid",
+        "link": ""
+    }
+]

@@ -1,0 +1,20 @@
+ 
+ 
+{
+    "id": 279,
+    "name": "Placeholder",
+    "author": "CBF",
+    "creators": [],
+    "verifier": "EduFlamewall",
+    "verification": "https://youtu.be/luJ9XFF1Pbc?si=_xGMdrXW-PSOgEtL",
+    "percentToQualify": 100,
+    "password": "Free To Copy",
+    "records": [
+        {
+            "user": "DaMcDavid",
+            "link":"https://youtu.be/o2ubdLC7bwQ?si=-bvIiQNN1InUJuVv",
+            "percent": 100,
+            "hz": 120
+        }
+    ]
+}

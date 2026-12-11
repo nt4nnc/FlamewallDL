@@ -1,0 +1,20 @@
+ 
+ 
+{
+    "id": 318,
+    "name": "Nobody Never Clear",
+    "author": "andrewNt",
+    "creators": [],
+    "verifier": "EduFlamewall",
+    "verification": "https://youtu.be/t-0C0wNNmIc?si=srzAny8qpuE7ObFQ",
+    "percentToQualify": 100,
+    "password": "Free To Copy",
+    "records": [
+        {
+            "user": "Zack",
+            "link": "https://youtu.be/XNj9E0Nkkos",
+            "percent": 100,
+            "hz": 360
+        }
+    ]
+}

@@ -1,0 +1,46 @@
+/* ===== Rated+ dark theme (applied only to ratedplus.html) ===== */
+body { background: #0c0f16 !important; color: #e4e8f1; }
+header nav { background: #141924 !important; border-bottom: 1px solid #252c3c; }
+header nav a, header nav .nav-item { color: #c3cbdc; }
+header nav .nav-item.active { color: #62b6ff; box-shadow: inset 0 -3px 0 #62b6ff; }
+header nav a:hover { color: #ffffff; }
+h1, h2, h3, h4, b, strong { color: #ffffff; }
+p, li, td, th, .sub, .empty-note { color: #b9c2d6; }
+.panel { background: #151b28 !important; border-color: #252c3c !important; color: #e4e8f1; box-shadow: 0 10px 30px -18px rgba(0,0,0,.8); }
+.level-card { background: #151b28 !important; }
+.level-card:hover { border-color: #62b6ff !important; box-shadow: 0 18px 40px -14px rgba(98,182,255,.35) !important; }
+.level-card h2 a { color: #ffffff !important; }
+.level-card:hover h2 a { color: #62b6ff !important; }
+.search-input { background: #151b28; color: #e4e8f1; border: 1px solid #252c3c; }
+.search-input:focus { border-color: #62b6ff !important; box-shadow: 0 0 0 4px rgba(98,182,255,.15) !important; }
+.search-input::placeholder { color: #6f7a92; }
+.tbl th { background: #1d4f7c !important; }
+.tbl td { border-bottom: 1px solid #252c3c !important; }
+.tbl tbody tr:hover { background: #1c2535 !important; }
+.tbl tbody tr.completed td:first-child { color: #5fd38a; }
+.bar { background: #252c3c; }
+.stat { background: #1b2233 !important; border-color: #252c3c !important; }
+.stat:hover { background: #222b40 !important; }
+.stat b { color: #62b6ff !important; }
+.stat span { color: #8e99b0 !important; }
+.pct-tag { background: #172a40 !important; border-color: #2b4a66 !important; color: #7cc4ff !important; }
+.rank-pill { background: #2f7fd0 !important; }
+.submit-modal { background: #151b28 !important; color: #e4e8f1; }
+.submit-modal h1 { color: #ffffff; }
+.submit-x { color: #8e99b0; }
+.submit-field { background: #0c0f16 !important; color: #e4e8f1 !important; border-color: #2e3850 !important; }
+.submit-field:focus { border-color: #62b6ff !important; }
+.snippet { background: #0c0f16 !important; border-color: #252c3c !important; color: #cfe0f5; }
+.opt { color: #7a85a0 !important; }
+.submit-overlay { background: rgba(0,0,0,.6) !important; }
+.blue, .button.blue { background: #2f7fd0; }
+.white.button, .button { color: #e4e8f1; }
+#open-submit, #open-level { background: #2f7fd0 !important; }
+.check circle, .check path { stroke: #5fd38a !important; }
+.toast { background: #2f7fd0 !important; }
+footer { color: #7a8294 !important; }
+header, header nav { background-color: #141924 !important; }
+header nav .nav-group, header nav .nav-item, header nav .nav-item.white, header nav .nav-item.hover.white { background-color: transparent !important; }
+header nav .nav-item:hover, header nav .nav-item.white:hover { background-color: #1d2536 !important; }
+header nav .nav-item.active { background-color: transparent !important; }
+header nav #open-submit, header nav #open-level { background-color: #2f7fd0 !important; }

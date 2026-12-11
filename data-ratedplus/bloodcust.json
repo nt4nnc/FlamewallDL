@@ -1,0 +1,26 @@
+
+{
+    "id": 780,
+    "name": "Bloodcust v4",
+    "author": "RobertTopala",
+    "creators": [],
+    "verifier": "DaMcDavid",
+    "verification": "https://youtu.be/ywPfWnH0Jsc",
+    "percentToQualify": "100",
+    "password": "Free to copy",
+    "records": [
+        {
+            "user": "EduFlamewall",
+            "link": "https://youtu.be/nFCHdnjK7Fk?si=mPVPZ6yntzYPkLCk",
+            "percent": 100,
+            "hz": 60
+        },
+        {
+            "user": "Zack",
+            "link": "https://youtu.be/zWD86S5MJZU",
+            "percent": 100,
+            "hz": 360
+        } 
+        
+    ]
+}

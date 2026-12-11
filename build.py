@@ -1,14 +1,31 @@
-import json, re, glob, os
+import json, re, glob, os, sys
 
 # ===== SETTINGS: edit these =====
 GITHUB_REPO = 'nt4nnc/FDL'        # repo that receives record submissions as issues
-DISCORD_URL = 'https://discord.gg/52A9hmfwMh'                  # paste your Discord invite here, or leave '' to hide the button
-DISCORD_WEBHOOK = 'https://discord.com/api/webhooks/1580972453402910770/l2BrXGKcO6ZUuQdmsMSyHo_yzTPw42Uo3B_tC5h4XiuhUP0vL4O_7LUIqTjdhv4d_WMo'
+DISCORD_URL = 'https://discord.gg/VrWKmRFntJ'                  # paste your Discord invite here, or leave '' to hide the button
+DISCORD_WEBHOOK = 'https://discord.com/api/webhooks/1580972453402910770/l2BrXGKcO6ZUuQdmsMSyHo_yzTPw42Uo3B_tC5h4XiuhUP0vL4O_7LUIqTjdhv4d_WMo'              # paste your channel's webhook URL here (keep it secret) - submissions are posted here
+# Player flags: name (any capitalization) -> ISO country code.
+# Codes match the files in static/images/flags/ (e.g. 'ua' = Ukraine, 'es' = Spain).
+# Players not listed get the grey "?" flag.
+PLAYER_FLAGS = {
+    'andrewnt': 'ua',
+    'damcdavid': 'mx',
+    'eduflamewall': 'es',
+    'play': 'es',
+    'cbf': 'es'
+}
 STAFF_ROLE_ID = ''                # optional: a Discord role ID to ping on every submission (only that role gets pinged)
 # ================================
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-ROOT = os.path.join(HERE, 'data')
+# Build mode: "python build.py" -> main list (index.html)
+#             "python build.py ratedplus" -> Rated+ dark list (ratedplus.html)
+MODE = sys.argv[1] if len(sys.argv) > 1 else 'main'
+if MODE not in ('main', 'ratedplus'):
+    raise SystemExit('Unknown build mode: ' + MODE)
+DATA_DIR = 'data' if MODE == 'main' else 'data-ratedplus'
+OUT_NAME = 'index.html' if MODE == 'main' else 'ratedplus.html'
+ROOT = os.path.join(HERE, DATA_DIR)
 order = json.load(open(os.path.join(ROOT, '_list.json')))
 editors = json.load(open(os.path.join(ROOT, '_editors.json')))
 
@@ -204,6 +221,7 @@ HTML = r'''<!DOCTYPE html>
       <a href="#list" class="nav-item hover white tab-link" data-tab="list">List</a>
       <a href="#leaderboard" class="nav-item hover white tab-link" data-tab="leaderboard">Leaderboard</a>
       <a href="#roulette" class="nav-item hover white tab-link" data-tab="roulette">Roulette</a>
+      __EXTRA_NAV__
     </div>
     <div class="nav-group nav-group-right">
       <a class="nav-item nav-button hover white" id="open-submit" href="#submit" aria-label="Submit record">Submit Record</a>
@@ -409,8 +427,11 @@ const plural = (n, w) => n + ' ' + w + (n === 1 ? '' : 's');
 const FLAG_UA = '<svg viewBox="0 0 3 2"><rect width="3" height="1" fill="#005BBB"/><rect y="1" width="3" height="1" fill="#FFD500"/></svg>';
 const FLAG_UNKNOWN = '<svg viewBox="0 0 3 2"><rect width="3" height="2" fill="#c9d1e0"/><text x="1.5" y="1.38" font-size="1.25" text-anchor="middle" fill="#fff" font-family="Montserrat,sans-serif" font-weight="700">?</text></svg>';
 function flagHtml(name) {
-  const isUA = String(name).toLowerCase() === 'andrewnt';
-  return `<span class="flag" title="${isUA ? 'Ukraine' : 'Unknown'}">${isUA ? FLAG_UA : FLAG_UNKNOWN}</span>`;
+  const code = PLAYER_FLAGS[String(name).toLowerCase()];
+  if (code) {
+    return `<span class="flag" title="${esc(code.toUpperCase())}"><img src="static/images/flags/${esc(code)}.svg" alt="${esc(code.toUpperCase())}" style="width:100%;height:100%;display:block" /></span>`;
+  }
+  return `<span class="flag" title="Unknown">${FLAG_UNKNOWN}</span>`;
 }
 
 function toast(msg) {
@@ -965,8 +986,16 @@ route();
 '''
 
 discord_btn = ('<a class="nav-item nav-button hover white" href="%s" target="_blank" rel="noopener" aria-label="Discord"><i class="fab fa-discord"></i></a>' % DISCORD_URL) if DISCORD_URL else ''
-out = HTML.replace('const DATA = __DATA__;', 'const DATA = __DATA__;\nconst DISCORD_WEBHOOK = ' + json.dumps(DISCORD_WEBHOOK) + ';\nconst STAFF_ROLE_ID = ' + json.dumps(STAFF_ROLE_ID) + ';', 1)
+out = HTML.replace('const DATA = __DATA__;', 'const DATA = __DATA__;\nconst PLAYER_FLAGS = ' + json.dumps(PLAYER_FLAGS) + ';\nconst DISCORD_WEBHOOK = ' + json.dumps(DISCORD_WEBHOOK) + ';\nconst STAFF_ROLE_ID = ' + json.dumps(STAFF_ROLE_ID) + ';', 1)
 out = out.replace('__DATA__', DATA).replace('__GITHUB_REPO__', GITHUB_REPO).replace('__DISCORD__', discord_btn)
 out = out.replace('__GITHUB_REPO__', GITHUB_REPO).replace('__DISCORD__', discord_btn)
-open(os.path.join(HERE, 'index.html'), 'w', encoding='utf-8').write(out)
+if MODE == 'ratedplus':
+    out = out.replace('</style>', open(os.path.join(HERE, 'dark_theme.css')).read() + '\n</style>', 1)
+    out = out.replace('<title>FlamewallDL</title>', '<title>Rated+ · FlamewallDL</title>', 1)
+    out = out.replace('aria-label="Home">FlamewallDL</a>', 'aria-label="Home">Rated+</a>', 1)
+    extra = '<a href="index.html" class="nav-item hover white">Main list</a>'
+else:
+    extra = '<a href="ratedplus.html" class="nav-item hover white">Rated+</a>'
+out = out.replace('__EXTRA_NAV__', extra)
+open(os.path.join(HERE, OUT_NAME), 'w', encoding='utf-8').write(out)
 print('levels:', len(levels), 'bytes:', len(out))

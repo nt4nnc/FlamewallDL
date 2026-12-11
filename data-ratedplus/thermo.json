@@ -1,0 +1,24 @@
+{
+    "id": 793,
+    "name": "Thermodynamix",
+    "author": "DaMcDavid",
+    "creators": [],
+    "verifier": "AndrewNT",
+    "verification": "https://youtu.be/ddWjfLI7jnY?si=euTkhOon3kbzUUaI",
+    "percentToQualify": 100,
+    "password": "Free To Copy",
+    "records": [
+        {
+            "user": "EduFlameWall",
+            "link": "https://youtu.be/1y2grgBHfUM?si=K__Iw-BsEBQXqu9a",
+            "percent": 100,
+            "hz": 60
+        },
+        {
+            "user": "DaMcDavid",
+            "link": "https://youtu.be/ztOX06Ml18M?si=VNVEcVgovHa19vAr",
+            "percent": 100,
+            "hz": 120
+        }
+    ]
+}

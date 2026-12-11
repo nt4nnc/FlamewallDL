@@ -1,0 +1,18 @@
+{
+    "id": 905,
+    "name": "Last Summer",
+    "author": "andrewNt",
+    "creators": [],
+    "verifier": "andrewNT",
+    "verification": "https://youtu.be/vAdOMTCQmNY?si=XnuL4grkthFHdn6Z",
+    "percentToQualify": 100,
+    "password": "Free To Copy",
+    "records": [
+        {
+            "user": "DaMcDavid",
+            "link": "https://youtu.be/OCb4KN9oDv8?si=aiud2cNvcL4JnpoJ",
+            "percent": 100,
+            "hz": 120
+        }
+    ]
+}

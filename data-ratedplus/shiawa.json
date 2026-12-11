@@ -1,0 +1,20 @@
+
+{
+    "id": 723,
+    "name": "Shiawase",
+    "author": "DaMcDavid",
+    "creators": [],
+    "verifier": "DaMcDavid",
+    "verification": "https://youtu.be/n7IZBz4-hrA?si=0gDJY5xP4osr1tKI",
+    "percentToQualify": "100",
+    "password": "Free to copy",
+    "records": [
+        {
+            "user": "Xyorus",
+            "link": "https://youtu.be/4HHy0MfZ5iA?si=6WjtwyFQtfQq_vld",
+            "percent": 100,
+            "hz": 240
+        }
+        
+    ]
+}
